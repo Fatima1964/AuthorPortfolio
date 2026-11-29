@@ -428,3 +428,7 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 @media(prefers-reduced-motion:reduce){
  #books .shelf-cover-icons{opacity:1;transform:none;transition:none}
 }
+
+/* Make the combined storybook card the fourth overlapping bookshelf card. */
+#books .folios>.shelf-cover-icons{position:sticky;top:125px;z-index:4;margin:0 auto}
+@media(max-width:760px){#books .folios>.shelf-cover-icons{top:126px}}
