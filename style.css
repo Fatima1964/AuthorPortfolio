@@ -263,3 +263,18 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
  .cloud-parade{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;overflow:visible;margin-block:20px}
  .cloud-parade .cloud-card{position:relative;left:auto;top:auto;width:auto;height:300px;min-height:0;opacity:1;visibility:visible;transform:none;animation:none;will-change:auto}
 }
+
+/* Use the author's supplied 3D cloud artwork for every moving service card. */
+.cloud-parade .cloud-card{
+ background-color:transparent;
+ background-image:url("art/cloud-card.png");
+ background-position:center;
+ background-repeat:no-repeat;
+ background-size:100% 100%;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+}
+.cloud-parade .cloud-card::before,.cloud-parade .cloud-card::after,.cloud-parade .cloud-shape{display:none}
+.cloud-parade .cloud-card{padding:58px 54px 45px}
+@media(max-width:600px){.cloud-parade .cloud-card{padding:56px 44px 42px}}
