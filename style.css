@@ -278,3 +278,60 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 .cloud-parade .cloud-card::before,.cloud-parade .cloud-card::after,.cloud-parade .cloud-shape{display:none}
 .cloud-parade .cloud-card{padding:58px 54px 45px}
 @media(max-width:600px){.cloud-parade .cloud-card{padding:56px 44px 42px}}
+
+/* Keep the service copy within the white center of the cloud artwork. */
+.cloud-parade .cloud-card{
+ width:min(430px,calc(100vw - 36px));
+ height:340px;
+ padding:78px 82px 66px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ text-align:center;
+ overflow:visible;
+}
+.cloud-parade .cloud-card .cloud-mark{display:none}
+.cloud-parade .cloud-card .cloud-label{
+ margin:0;
+ font-size:.62rem;
+ line-height:1.2;
+ letter-spacing:.12em;
+}
+.cloud-parade .cloud-card h3{
+ width:100%;
+ max-width:19ch;
+ margin:2px 0;
+ font-size:clamp(1.25rem,1.7vw,1.52rem);
+ line-height:1.12;
+ text-wrap:balance;
+}
+.cloud-parade .cloud-card>p:not(.cloud-label){
+ width:100%;
+ max-width:32ch;
+ margin:0;
+ font-size:.78rem;
+ line-height:1.34;
+}
+.cloud-parade .cloud-card>a{
+ margin-top:4px;
+ font-size:.78rem;
+ line-height:1.2;
+ text-underline-offset:3px;
+}
+@media(max-width:600px){
+ .cloud-parade{height:330px}
+ .cloud-parade .cloud-card{
+  width:calc(100vw - 24px);
+  height:310px;
+  padding:70px 62px 58px;
+  gap:6px;
+ }
+ .cloud-parade .cloud-card h3{font-size:1.22rem}
+ .cloud-parade .cloud-card>p:not(.cloud-label){font-size:.75rem;line-height:1.3}
+ .cloud-parade .cloud-card>a{font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .cloud-parade .cloud-card{height:340px}
+}
