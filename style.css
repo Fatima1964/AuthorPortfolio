@@ -177,3 +177,54 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 @media(max-width:900px){.cloud-card{padding:54px 42px 36px}}
 @media(max-width:600px){.cloud-card{min-height:250px;padding:50px 42px 34px}}
 @media(prefers-reduced-motion:reduce){.cloud-card{animation:none;will-change:auto}}
+
+/* Looping 3D cloud parade for the services section */
+.services{position:relative;overflow:hidden;padding-top:clamp(150px,16vw,180px)}
+.cloud-parade{position:absolute;z-index:0;inset:0 0 auto;height:132px;overflow:hidden;pointer-events:none}
+.sky-cloud{position:absolute;left:0;top:var(--cloud-y);display:block;width:var(--cloud-width);opacity:0;filter:drop-shadow(0 12px 9px #536f8344);animation:cloud-cross 26s linear infinite}
+.sky-cloud svg{display:block;width:100%;height:auto;overflow:visible}
+.sky-cloud-one{--cloud-y:14px;--cloud-width:170px;animation-delay:0s}
+.sky-cloud-two{--cloud-y:50px;--cloud-width:202px;animation-delay:-6.5s}
+.sky-cloud-three{--cloud-y:5px;--cloud-width:142px;animation-delay:-13s}
+.sky-cloud-four{--cloud-y:42px;--cloud-width:184px;animation-delay:-19.5s}
+.cloud-depth{fill:#8aa5b8;opacity:.82}
+.cloud-puff{fill:#f7fcff}
+.cloud-lowlight{fill:#9eb8c7;opacity:.38}
+.cloud-highlight{fill:#fff;opacity:.82}
+@keyframes cloud-cross{
+  0%{transform:translate3d(118vw,8px,0) scale(.82);opacity:0}
+  9%{opacity:1}
+  50%{transform:translate3d(38vw,-3px,0) scale(1);opacity:1}
+  90%{opacity:1}
+  100%{transform:translate3d(-135vw,-10px,0) scale(1.08);opacity:0}
+}
+.services-heading,.cloud-grid,.services-contact{position:relative;z-index:1}
+@media(max-width:600px){
+ .services{padding-top:120px}
+ .cloud-parade{height:98px}
+ .sky-cloud-one{--cloud-width:126px;--cloud-y:10px}
+ .sky-cloud-two{--cloud-width:154px;--cloud-y:44px}
+ .sky-cloud-three{--cloud-width:112px;--cloud-y:3px}
+ .sky-cloud-four{--cloud-width:138px;--cloud-y:39px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cloud-parade{display:flex;align-items:center;justify-content:space-around;gap:8px}
+ .sky-cloud{position:relative;left:auto;top:auto;flex:0 1 21%;width:auto;opacity:.8;animation:none;transform:none}
+}
+
+/* Added bookshelf cover icons, with exact titles over custom illustrations */
+.shelf-cover-icons{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,72px);margin:30px auto 0;padding:16px 0 26px}
+.shelf-cover-link{display:block;text-decoration:none}
+.shelf-cover-icon{position:relative;display:block;width:clamp(118px,13vw,164px);aspect-ratio:4/5;isolation:isolate;overflow:hidden;border-radius:4px 7px 7px 4px;transform:perspective(900px) rotateY(-12deg) rotateZ(-1deg);box-shadow:0 0 0 1px #fff9,10px 12px 0 -5px #765e53,14px 18px 24px -8px #29202c66;transition:transform .35s ease,filter .35s ease}
+.shelf-cover-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shelf-cover-icon:before{content:"";position:absolute;z-index:2;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,#59443b,#fff8 44%,#352a2c77);box-shadow:2px 0 4px #1e1a1a4d}
+.shelf-cover-icon:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(110deg,#fff5,transparent 25%,transparent 72%,#20172622);pointer-events:none}
+.shelf-cover-title{position:absolute;z-index:3;top:5%;left:9%;right:7%;display:grid;justify-items:center;text-align:center;font:800 clamp(.78rem,1.2vw,1.08rem)/.95 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.045em;color:#203c49;text-shadow:0 1px 0 #fff8,0 3px 6px #21304034}
+.shelf-cover-title strong{display:block;color:#6d42bd;font-size:1.48em;line-height:.96;text-shadow:0 1px 0 #fff9,0 4px 7px #34214c44}
+.salwa-cover .shelf-cover-title{top:4%;font-family:var(--serif);font-size:clamp(.95rem,1.45vw,1.25rem);color:#4d493c}
+.salwa-cover .shelf-cover-title strong{color:#745d36;font-size:1.12em;margin-top:2px}
+.shelf-cover-author{position:absolute;z-index:3;right:8%;bottom:4%;font:600 clamp(.52rem,.7vw,.68rem)/1 Arial,sans-serif;letter-spacing:.04em;color:#34312d;text-shadow:0 1px 0 #fff9}
+.shelf-cover-link:hover .shelf-cover-icon,.shelf-cover-link:focus-visible .shelf-cover-icon{transform:perspective(900px) rotateY(-7deg) rotateZ(0) translateY(-5px);filter:brightness(1.04)}
+.shelf-cover-link:focus-visible{outline:3px solid #72538f;outline-offset:7px;border-radius:5px}
+@media(max-width:600px){.shelf-cover-icon{width:clamp(112px,36vw,148px)}.shelf-cover-title{font-size:.9rem}.salwa-cover .shelf-cover-title{font-size:1.05rem}.shelf-cover-author{font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){.shelf-cover-icon{transition:none}.shelf-cover-link:hover .shelf-cover-icon,.shelf-cover-link:focus-visible .shelf-cover-icon{transform:perspective(900px) rotateY(-12deg) rotateZ(-1deg)}}
