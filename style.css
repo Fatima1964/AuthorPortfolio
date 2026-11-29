@@ -434,14 +434,14 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 @media(max-width:760px){#books .folios>.shelf-cover-icons{top:126px}}
 
 /* A small angled author photo card beside the About text. */
-#about>div:last-child{position:relative;padding-right:clamp(104px,14vw,158px);min-height:165px}
+#about>div:last-child{position:relative;padding-right:clamp(164px,17vw,198px);min-height:200px}
 #about .author-mini-card{
  position:absolute;right:0;top:8px;
- display:block;width:clamp(68px,7.5vw,96px);height:auto;
+ display:block;width:clamp(116px,12vw,150px);height:auto;
  filter:none;opacity:1;transform:rotate(10deg);
  box-shadow:none;
 }
 @media(max-width:650px){
- #about>div:last-child{padding-right:82px;min-height:120px}
- #about .author-mini-card{width:68px;top:2px;transform:rotate(10deg)}
+ #about>div:last-child{padding-right:122px;min-height:150px}
+ #about .author-mini-card{width:96px;top:2px;transform:rotate(10deg)}
 }
