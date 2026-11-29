@@ -93,3 +93,31 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 #theme-books {scroll-margin-top:6rem}
 #theme-books .bookart {display:grid;place-items:center;background:#f4f0ec;overflow:hidden}
 #theme-books .bookart img {position:static;width:auto;height:85%;max-width:85%;max-height:100%;aspect-ratio:360/460;object-fit:contain;filter:none;transform:rotate(-2deg);box-shadow:3px 3px 0 #d2c9bf,6px 12px 20px #33233b25}
+
+/* Service clouds */
+.services{position:relative;overflow:hidden;background:#f8f5fb;display:grid;grid-template-columns:.78fr 1.5fr;gap:3rem 7%;align-items:center}
+.services-heading{position:relative;z-index:1}
+.services-heading h2 em{color:#8563a8}
+.services-intro{max-width:34ch;margin-top:22px;font-size:1.05rem}
+.cloud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cloud-card{--cloud:#f1eafa;position:relative;isolation:isolate;min-height:240px;padding:32px 30px 28px;border:1px solid color-mix(in srgb,var(--cloud),#777 18%);border-radius:38px 48px 34px 42px;background:var(--cloud);box-shadow:0 12px 28px -20px #30253d66;animation:cloud-drift 7s ease-in-out infinite}
+.cloud-card:before,.cloud-card:after{content:"";position:absolute;z-index:-1;background:var(--cloud);border:1px solid color-mix(in srgb,var(--cloud),#777 18%);border-bottom:0}
+.cloud-card:before{width:78px;height:44px;left:27px;top:-13px;border-radius:50% 50% 0 0;transform:rotate(-5deg)}
+.cloud-card:after{width:88px;height:54px;right:25px;top:-20px;border-radius:50% 50% 0 0;transform:rotate(5deg)}
+.cloud-card:nth-child(2){animation-delay:-1.6s}
+.cloud-card:nth-child(3){animation-delay:-3.1s}
+.cloud-card:nth-child(4){animation-delay:-4.4s}
+.cloud-card:nth-child(5){animation-delay:-2.2s}
+.cloud-lilac{--cloud:#eee4f7}.cloud-peach{--cloud:#f9e9e2}.cloud-blue{--cloud:#e5eef8}.cloud-green{--cloud:#e7f1e9}.cloud-yellow{--cloud:#f8f0d9}
+.cloud-mark{position:absolute;top:22px;right:27px;color:#72538f;font:2rem/1 Georgia,serif}
+.cloud-label{font:600 .72rem/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5d5363}
+.cloud-card h3{max-width:15ch;margin:.65em 0 .45em;font-size:clamp(1.45rem,2vw,2rem)}
+.cloud-card>p:not(.cloud-label){max-width:34ch;font-size:.94rem;line-height:1.55}
+.cloud-card>a{display:inline-block;margin-top:16px;font-size:.9rem;font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+.cloud-card>a:focus-visible,.services-contact:focus-visible{outline:3px solid #72538f;outline-offset:5px;border-radius:4px}
+.services-contact{grid-column:2;justify-self:start;text-decoration:none;font-weight:600;border-bottom:1px solid #756086;padding-bottom:4px}
+.services-contact span{display:inline-block;margin-left:8px}
+@keyframes cloud-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:900px){.services{grid-template-columns:1fr;gap:2rem}.cloud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-contact{grid-column:1}}
+@media(max-width:600px){.cloud-grid{grid-template-columns:1fr;gap:18px}.cloud-card{min-height:0;padding:30px 25px 25px}.cloud-card h3{max-width:20ch}.services-heading h2{font-size:clamp(2.7rem,12vw,4.6rem)}}
+@media(prefers-reduced-motion:reduce){.cloud-card{animation:none}}
