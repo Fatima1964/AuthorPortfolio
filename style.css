@@ -437,11 +437,11 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 #about>div:last-child{position:relative;padding-right:clamp(104px,14vw,158px);min-height:165px}
 #about .author-mini-card{
  position:absolute;right:0;top:8px;
- display:block;width:clamp(86px,10vw,126px);height:auto;
- filter:none;opacity:1;transform:rotate(2deg);
+ display:block;width:clamp(68px,7.5vw,96px);height:auto;
+ filter:none;opacity:1;transform:rotate(10deg);
  box-shadow:none;
 }
 @media(max-width:650px){
- #about>div:last-child{padding-right:104px;min-height:130px}
- #about .author-mini-card{width:88px;top:2px}
+ #about>div:last-child{padding-right:82px;min-height:120px}
+ #about .author-mini-card{width:68px;top:2px;transform:rotate(10deg)}
 }
