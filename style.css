@@ -126,3 +126,54 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 .cloud-card:before,.cloud-card:after{z-index:0}
 .cloud-card>*{position:relative;z-index:1}
 .cloud-card .cloud-mark{z-index:2}
+
+/* Volumetric cloud service cards */
+.cloud-card{
+  --cloud:#eee4f7;
+  --cloud-shade:#9e8cb3;
+  position:relative;
+  isolation:isolate;
+  min-height:265px;
+  padding:54px 48px 38px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  filter:none;
+  animation:cloud-float 6.2s ease-in-out infinite;
+  will-change:transform;
+}
+.cloud-card:before,.cloud-card:after{content:none}
+.cloud-card:nth-child(2){animation-delay:-1.5s;animation-duration:6.8s}
+.cloud-card:nth-child(3){animation-delay:-3.1s;animation-duration:5.8s}
+.cloud-card:nth-child(4){animation-delay:-2.4s;animation-duration:7.1s}
+.cloud-card:nth-child(5){animation-delay:-4.2s;animation-duration:6.5s}
+.cloud-lilac{--cloud:#f1eafb;--cloud-shade:#aa96c6}
+.cloud-peach{--cloud:#fff0e8;--cloud-shade:#cda28d}
+.cloud-blue{--cloud:#edf6ff;--cloud-shade:#8eacc9}
+.cloud-green{--cloud:#eff9f0;--cloud-shade:#8eb39a}
+.cloud-yellow{--cloud:#fff8df;--cloud-shade:#cbb578}
+.cloud-shape{
+  position:absolute;
+  z-index:0;
+  inset:-4% -4% -2%;
+  width:108%;
+  height:108%;
+  overflow:visible;
+  pointer-events:none;
+  filter:drop-shadow(0 14px 11px #32304732) drop-shadow(0 3px 2px #ffffffbb);
+}
+.cloud-body{fill:var(--cloud)}
+.cloud-shade{fill:var(--cloud-shade);opacity:.5}
+.cloud-highlight{fill:#fff;opacity:.78}
+.cloud-highlight-right{opacity:.5}
+.cloud-card>*:not(.cloud-shape){position:relative;z-index:1}
+.cloud-mark{z-index:2;color:#72538f;text-shadow:0 1px 0 #fff,0 3px 5px #61507135}
+@keyframes cloud-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}
+  38%{transform:translate3d(2px,-15px,0) rotate(.8deg)}
+  70%{transform:translate3d(-3px,-8px,0) rotate(-.2deg)}
+}
+@media(max-width:900px){.cloud-card{padding:54px 42px 36px}}
+@media(max-width:600px){.cloud-card{min-height:250px;padding:50px 42px 34px}}
+@media(prefers-reduced-motion:reduce){.cloud-card{animation:none;will-change:auto}}
