@@ -335,3 +335,16 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 @media(prefers-reduced-motion:reduce){
  .cloud-parade .cloud-card{height:340px}
 }
+
+/* Keep the featured book cover fully visible and crisp in the landing hero. */
+.hero-print{width:min(100%,390px);padding:14px 14px 10px;background:#fff}
+.hero-print a{display:block;background:#fff}
+.hero-print img{display:block;width:100%;height:clamp(270px,42vh,430px);object-fit:contain;object-position:center;background:#fff;filter:none;opacity:1}
+@media(max-width:680px){.hero-print{width:min(82%,310px)}.hero-print img{height:clamp(280px,54vh,390px)}}
+/* Storybook shelf cards roll upright as the reader scrolls into the section. */
+#books .folios>article,#books .shelf-cover-link{opacity:0;transform:perspective(900px) rotateX(48deg) translateY(42px);transform-origin:center top;transition:opacity .7s ease,transform .85s cubic-bezier(.2,.75,.25,1)}
+#books .folios>article:nth-child(2){transition-delay:.12s}
+#books .folios>article:nth-child(3){transition-delay:.24s}
+#books .shelf-cover-link:nth-child(2){transition-delay:.12s}
+#books.is-roller-visible .folios>article,#books.is-roller-visible .shelf-cover-link{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}
+@media(prefers-reduced-motion:reduce){#books .folios>article,#books .shelf-cover-link{opacity:1;transform:none;transition:none}}

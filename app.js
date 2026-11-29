@@ -121,6 +121,13 @@ function wallEdges(){backward.disabled=wall.scrollLeft<=2;forward.disabled=wall.
 for(const [button,direction] of [[backward,-1],[forward,1]])button.onclick=()=>wall.scrollBy({left:direction*wall.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 wall.addEventListener('scroll',wallEdges);new ResizeObserver(wallEdges).observe(wall);wallEdges();
 
+const bookShelf=document.querySelector('#books');
+if(bookShelf&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const shelfObserver=new IntersectionObserver(([entry],observer)=>{
+  if(entry.isIntersecting){bookShelf.classList.add('is-roller-visible');observer.disconnect();}
+ },{threshold:.14});
+ shelfObserver.observe(bookShelf);
+}else if(bookShelf){bookShelf.classList.add('is-roller-visible');}
 const flightLane=document.querySelector('.flight-lane');
 // Scale the glide to the footer while keeping the curves tangent at each join.
 function sizeFlightPath(){
