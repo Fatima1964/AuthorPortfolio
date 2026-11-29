@@ -432,3 +432,16 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 /* Make the combined storybook card the fourth overlapping bookshelf card. */
 #books .folios>.shelf-cover-icons{position:sticky;top:125px;z-index:4;margin:0 auto}
 @media(max-width:760px){#books .folios>.shelf-cover-icons{top:126px}}
+
+/* A small angled author photo card beside the About text. */
+#about>div:last-child{position:relative;padding-right:clamp(104px,14vw,158px);min-height:165px}
+#about .author-mini-card{
+ position:absolute;right:0;top:8px;
+ display:block;width:clamp(86px,10vw,126px);height:auto;
+ filter:none;opacity:1;transform:rotate(2deg);
+ box-shadow:none;
+}
+@media(max-width:650px){
+ #about>div:last-child{padding-right:104px;min-height:130px}
+ #about .author-mini-card{width:88px;top:2px}
+}
