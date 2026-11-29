@@ -121,3 +121,8 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 @media(max-width:900px){.services{grid-template-columns:1fr;gap:2rem}.cloud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-contact{grid-column:1}}
 @media(max-width:600px){.cloud-grid{grid-template-columns:1fr;gap:18px}.cloud-card{min-height:0;padding:30px 25px 25px}.cloud-card h3{max-width:20ch}.services-heading h2{font-size:clamp(2.7rem,12vw,4.6rem)}}
 @media(prefers-reduced-motion:reduce){.cloud-card{animation:none}}
+
+/* Keep the cloud lobes visible above each card edge and below its text. */
+.cloud-card:before,.cloud-card:after{z-index:0}
+.cloud-card>*{position:relative;z-index:1}
+.cloud-card .cloud-mark{z-index:2}
