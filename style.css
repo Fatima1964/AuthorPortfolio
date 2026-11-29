@@ -348,3 +348,38 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 #books .shelf-cover-link:nth-child(2){transition-delay:.12s}
 #books.is-roller-visible .folios>article,#books.is-roller-visible .shelf-cover-link{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}
 @media(prefers-reduced-motion:reduce){#books .folios>article,#books .shelf-cover-link{opacity:1;transform:none;transition:none}}
+
+/* Give the illustrated storybooks a larger, gallery-style card treatment. */
+#books .shelf-cover-icons{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(22px,4vw,52px);
+ width:min(920px,100%);
+ margin:48px auto 0;
+ padding:0;
+ align-items:stretch;
+}
+#books .shelf-cover-link{
+ display:grid;
+ place-items:center;
+ min-height:470px;
+ padding:28px;
+ background:#fff;
+ border:1px solid #d4d1cd;
+ box-shadow:0 18px 40px -28px #26212b88;
+ border-radius:8px;
+}
+#books .shelf-cover-icon{
+ width:min(100%,300px);
+ aspect-ratio:4/5;
+ box-shadow:0 0 0 1px #fff9,12px 14px 0 -5px #765e53,20px 24px 30px -12px #29202c66;
+}
+#books .shelf-cover-title{font-size:clamp(1.2rem,2vw,1.7rem)}
+#books .salwa-cover .shelf-cover-title{font-size:clamp(1.35rem,2.2vw,1.85rem)}
+#books .shelf-cover-link:hover .shelf-cover-icon{transform:perspective(900px) rotateY(-4deg) rotateZ(0) translateY(-5px)}
+#books .shelf-cover-link:focus-visible{outline:3px solid #72538f;outline-offset:5px}
+@media(max-width:700px){
+ #books .shelf-cover-icons{grid-template-columns:1fr;width:min(430px,100%);gap:20px;margin-top:32px}
+ #books .shelf-cover-link{min-height:420px;padding:22px}
+ #books .shelf-cover-icon{width:min(100%,280px)}
+}
