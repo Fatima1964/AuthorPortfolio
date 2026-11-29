@@ -228,3 +228,38 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 .shelf-cover-link:focus-visible{outline:3px solid #72538f;outline-offset:7px;border-radius:5px}
 @media(max-width:600px){.shelf-cover-icon{width:clamp(112px,36vw,148px)}.shelf-cover-title{font-size:.9rem}.salwa-cover .shelf-cover-title{font-size:1.05rem}.shelf-cover-author{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.shelf-cover-icon{transition:none}.shelf-cover-link:hover .shelf-cover-icon,.shelf-cover-link:focus-visible .shelf-cover-icon{transform:perspective(900px) rotateY(-12deg) rotateZ(-1deg)}}
+
+/* Service information travels inside each cloud. */
+.services{display:block;position:relative;overflow:hidden;padding-top:76px}
+.services-heading{max-width:760px;margin:0 auto 18px}
+.cloud-parade{position:relative;display:block;width:100%;height:350px;margin:0 0 26px;overflow:hidden}
+.cloud-parade .cloud-card{
+ position:absolute;left:0;top:50%;width:min(390px,calc(100vw - 48px));height:300px;min-height:0;
+ padding:55px 48px 38px;opacity:0;visibility:hidden;transform:translate(-50%,-50%);
+ animation:service-cloud-loop 66s linear infinite;will-change:left,opacity,transform
+}
+.cloud-parade .cloud-card:nth-child(2){animation-delay:-13.2s}
+.cloud-parade .cloud-card:nth-child(3){animation-delay:-26.4s}
+.cloud-parade .cloud-card:nth-child(4){animation-delay:-39.6s}
+.cloud-parade .cloud-card:nth-child(5){animation-delay:-52.8s}
+@keyframes service-cloud-loop{
+ 0%{left:120%;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.82) rotate(4deg)}
+ 3%{visibility:hidden;opacity:0}
+ 4%{visibility:visible;opacity:0;left:112%;transform:translate(-50%,-50%) scale(.84) rotate(3deg)}
+ 8%{opacity:1;left:50%;transform:translate(-50%,-50%) scale(1) rotate(0)}
+ 17%{opacity:1;left:50%;transform:translate(-50%,-50%) scale(1) rotate(0)}
+ 21%{opacity:1;left:44%;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+ 25%{opacity:0;left:-42%;visibility:visible;transform:translate(-50%,-50%) scale(.86) rotate(-4deg)}
+ 26%,100%{opacity:0;left:-42%;visibility:hidden;transform:translate(-50%,-50%) scale(.86) rotate(-4deg)}
+}
+.cloud-parade:hover .cloud-card,.cloud-parade:focus-within .cloud-card{animation-play-state:paused}
+.services-contact{grid-column:auto;justify-self:start}
+@media(max-width:600px){
+ .services{padding-top:48px}
+ .cloud-parade{height:320px;margin-bottom:16px}
+ .cloud-parade .cloud-card{width:calc(100vw - 38px);height:290px;padding:53px 43px 36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cloud-parade{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;overflow:visible;margin-block:20px}
+ .cloud-parade .cloud-card{position:relative;left:auto;top:auto;width:auto;height:300px;min-height:0;opacity:1;visibility:visible;transform:none;animation:none;will-change:auto}
+}
