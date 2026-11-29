@@ -121,6 +121,13 @@ function wallEdges(){backward.disabled=wall.scrollLeft<=2;forward.disabled=wall.
 for(const [button,direction] of [[backward,-1],[forward,1]])button.onclick=()=>wall.scrollBy({left:direction*wall.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 wall.addEventListener('scroll',wallEdges);new ResizeObserver(wallEdges).observe(wall);wallEdges();
 
+const storybookCard=document.querySelector('#books .shelf-cover-icons');
+if(storybookCard&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const coverObserver=new IntersectionObserver(([entry],observer)=>{
+  if(entry.isIntersecting){storybookCard.classList.add('is-in-view');observer.disconnect();}
+ },{threshold:.18});
+ coverObserver.observe(storybookCard);
+}else if(storybookCard){storybookCard.classList.add('is-in-view');}
 const bookShelf=document.querySelector('#books');
 if(bookShelf&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const shelfObserver=new IntersectionObserver(([entry],observer)=>{

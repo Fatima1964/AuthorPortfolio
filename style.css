@@ -383,3 +383,48 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
  #books .shelf-cover-link{min-height:420px;padding:22px}
  #books .shelf-cover-icon{width:min(100%,280px)}
 }
+
+/* The storybook pair shares one card and rolls up together when it enters view. */
+#books .shelf-cover-icons{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ justify-items:center;
+ align-items:center;
+ gap:clamp(24px,5vw,64px);
+ width:min(960px,100%);
+ min-height:510px;
+ margin:48px auto 0;
+ padding:clamp(28px,5vw,58px);
+ background:#fff;
+ border:1px solid #d4d1cd;
+ border-radius:10px;
+ box-shadow:0 20px 46px -30px #26212b88;
+ opacity:0;
+ transform:perspective(900px) rotateX(48deg) translateY(42px);
+ transform-origin:center top;
+ transition:opacity .7s ease,transform .85s cubic-bezier(.2,.75,.25,1);
+}
+#books .shelf-cover-icons.is-in-view{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}
+#books .shelf-cover-icons .shelf-cover-link{
+ display:grid;
+ place-items:center;
+ width:100%;
+ min-height:0;
+ padding:0;
+ background:transparent;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ opacity:1;
+ transform:none;
+ transition:none;
+}
+#books.is-roller-visible .shelf-cover-icons .shelf-cover-link{opacity:1;transform:none}
+#books .shelf-cover-icon{width:min(100%,285px);aspect-ratio:4/5}
+@media(max-width:700px){
+ #books .shelf-cover-icons{grid-template-columns:1fr;width:min(500px,100%);min-height:0;gap:28px;padding:28px 22px}
+ #books .shelf-cover-icon{width:min(100%,280px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #books .shelf-cover-icons{opacity:1;transform:none;transition:none}
+}
