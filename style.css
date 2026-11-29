@@ -464,3 +464,5 @@ header .navcard a:is(:hover,:focus-visible) svg{color:var(--pen)}
 
 /* Reset the earlier side-floated positioning so the photo stays under the About heading. */
 #about .author-mini-card{position:static;right:auto;top:auto;float:none}
+
+#about>div:first-child .author-mini-card{margin-left:auto;margin-right:auto}
